@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Display JSON Data</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+</head>
+<body>
+  <h2>Check the Console for Output</h2>
+
+  <script>
+    $(document).ready(function () {
+      $.getJSON("books.json", function (data) {
+        console.log("Title of first book:", data.books[0].title);
+        console.log("Author of second book:", data.books[1].author);
+
+        console.log("Genres of all books:");
+        for (let i = 0; i < data.books.length; i++) {
+          console.log(data.books[i].genres.join(", "));
+        }
+      });
+    });
+  </script>
+</body>
+</html>
